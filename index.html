@@ -1,0 +1,1134 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chapter 2: Acid-Base Equilibria & pH Calculations | بنك المسائل التفاعلي</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            arabic: ['Cairo', 'Tajawal', 'sans-serif'],
+            english: ['Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#eef2ff',
+              100: '#e0e7ff',
+              500: '#4f46e5',
+              600: '#4338ca',
+              700: '#3730a3',
+              800: '#312e81',
+              900: '#1e1b4b',
+            },
+            teal: {
+              500: '#14b8a6',
+              600: '#0d9488',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Google Fonts: Cairo (Arabic) & Inter (English) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- KaTeX for High-Precision Mathematical & Chemical Equations -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.10/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.10/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.10/dist/contrib/auto-render.min.js"></script>
+
+  <style>
+    body {
+      font-family: 'Cairo', sans-serif;
+    }
+    .ltr-text {
+      direction: ltr;
+      text-align: left;
+      font-family: 'Inter', sans-serif;
+    }
+    .katex {
+      font-size: 1.05em !important;
+      direction: ltr;
+      display: inline-block;
+    }
+    .katex-display {
+      margin: 0.65em 0 !important;
+      overflow-x: auto;
+      overflow-y: hidden;
+      padding: 0.25rem 0;
+    }
+    /* Smooth reveal transition for solution boxes */
+    .solution-panel {
+      animation: fadeSlideDown 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @keyframes fadeSlideDown {
+      from {
+        opacity: 0;
+        transform: translateY(-8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(100, 116, 139, 0.3);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(100, 116, 139, 0.5);
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-300 min-h-screen flex flex-col">
+
+  <!-- Top Navigation & Progress Header -->
+  <header class="sticky top-0 z-40 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+        
+        <!-- Title & Subtitle -->
+        <div class="flex items-start sm:items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-indigo-600 to-teal-600 flex items-center justify-center text-white shadow-md shrink-0">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z" />
+              </svg>
+            </div>
+            <div>
+              <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-indigo-100 text-indigo-800 dark:bg-indigo-900/60 dark:text-indigo-200 mb-1">
+                Part I: Volumetric Chemical Analysis
+              </span>
+              <h1 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white ltr-text leading-tight">
+                Chapter 2: Acid-Base Equilibria &amp; pH Calculations
+              </h1>
+            </div>
+          </div>
+
+          <!-- Dark Mode Toggle (Mobile) -->
+          <button onclick="toggleDarkMode()" aria-label="تبديل الوضع الليلي" class="lg:hidden p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 transition">
+            <svg id="theme-icon-mobile" xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+            </svg>
+          </button>
+        </div>
+
+        <!-- Progress Tracker & Global Controls -->
+        <div class="flex flex-wrap items-center gap-2.5 sm:gap-3">
+          <!-- Progress Pill -->
+          <div class="flex items-center gap-2.5 bg-slate-100 dark:bg-slate-800/90 px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700">
+            <div class="text-xs font-semibold text-slate-600 dark:text-slate-300">
+              المطاليب المكشوفة:
+              <span id="revealed-count" class="text-indigo-600 dark:text-teal-400 font-bold text-sm">0</span>
+              <span class="text-slate-400">/</span>
+              <span id="total-count" class="font-bold">24</span>
+            </div>
+            <div class="w-16 sm:w-20 h-2 bg-slate-200 dark:bg-slate-700 rounded-full overflow-hidden">
+              <div id="progress-bar" class="h-full bg-gradient-to-l from-teal-500 to-indigo-600 transition-all duration-300" style="width: 0%"></div>
+            </div>
+          </div>
+
+          <!-- Global Expand / Collapse Buttons -->
+          <button onclick="toggleAllSolutions(true)" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-indigo-600 hover:bg-indigo-700 text-white shadow-sm transition active:scale-95">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+            </svg>
+            إظهار جميع الحلول
+          </button>
+
+          <button onclick="toggleAllSolutions(false)" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-200 hover:bg-slate-300 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 transition active:scale-95">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21" />
+            </svg>
+            إخفاء الكل
+          </button>
+
+          <!-- Dark Mode Toggle (Desktop) -->
+          <button onclick="toggleDarkMode()" aria-label="تبديل الوضع الليلي" class="hidden lg:inline-flex p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 transition">
+            <svg id="theme-icon-desktop" xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+
+    <!-- Friendly Info Banner about File Structure -->
+    <div class="mb-6 rounded-2xl bg-gradient-to-l from-indigo-50 via-teal-50/60 to-white dark:from-indigo-950/60 dark:via-slate-900 dark:to-slate-900 border border-indigo-200/80 dark:border-indigo-800/50 p-4 sm:p-5 shadow-sm">
+      <div class="flex items-start gap-3.5">
+        <div class="p-2 rounded-xl bg-indigo-100 dark:bg-indigo-900/70 text-indigo-700 dark:text-indigo-300 shrink-0 mt-0.5">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+        </div>
+        <div class="text-sm leading-relaxed text-slate-700 dark:text-slate-300">
+          <p class="font-bold text-slate-900 dark:text-white mb-1">مرحباً بك في المنصة التفاعلية لمسائل الشابتر الثاني (Chapter 2 Practice Problem Set):</p>
+          <p>
+            تم تنظيم محتوى ملف الشابتر المرفق بالكامل والذي يضم <span class="font-bold text-indigo-700 dark:text-indigo-400">15 مسألة شاملة (Problems 01 to 15)</span> مقسمة إلى <span class="font-bold text-teal-700 dark:text-teal-400">4 أقسام رئيسية</span> (بإجمالي <span class="font-bold">24 مطلوباً فرعياً مستقلاً</span> تشمل حسابات الـ pH و pOH والـ 8 مطاليب الخاصة بمسألة المحاضرة 15 من a إلى h)، مع إرفاق جداول القوانين الحاكمة لكل قسم. جميع الإجابات مخفية تماماً افتراضياً؛ اضغط على زر أي مطلوب لإظهار خطوات حله التفصيلية بشكل مستقل.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Search & Section Filter Controls -->
+    <div class="mb-6 space-y-4">
+      <!-- Search Bar -->
+      <div class="relative">
+        <input
+          type="text"
+          id="search-input"
+          oninput="filterProblems()"
+          placeholder="ابحث برقم المسألة (مثلاً: 15) أو بالمصطلح الكيميائي (مثل: H2SO4, Buffer, Na3PO4, ppm)..."
+          class="w-full pr-11 pl-4 py-3 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 shadow-sm transition"
+        />
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-slate-400 absolute right-4 top-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+        </svg>
+      </div>
+
+      <!-- Navigation Tabs for the 4 Sections -->
+      <div class="flex items-center gap-2 overflow-x-auto pb-2 no-scrollbar" id="section-tabs">
+        <button onclick="selectSection('all')" data-tab="all" class="tab-btn active shrink-0 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition bg-indigo-600 text-white shadow-sm">
+          جميع الأقسام (15 مسألة)
+        </button>
+        <button onclick="selectSection('sec1')" data-tab="sec1" class="tab-btn shrink-0 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800">
+          01 | Strong &amp; Weak Systems (1-6)
+        </button>
+        <button onclick="selectSection('sec2')" data-tab="sec2" class="tab-btn shrink-0 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800">
+          02 | Salt Hydrolysis &amp; Buffers (7-10)
+        </button>
+        <button onclick="selectSection('sec3')" data-tab="sec3" class="tab-btn shrink-0 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800">
+          03 | Polyprotic Acids &amp; Salts (11-14)
+        </button>
+        <button onclick="selectSection('sec4')" data-tab="sec4" class="tab-btn shrink-0 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800">
+          04 | Lecture Problem (15: a–h)
+        </button>
+      </div>
+    </div>
+
+    <!-- Container for Sections, Formula Tables, and Problems -->
+    <div id="content-container" class="space-y-10"></div>
+
+    <!-- Empty Search State -->
+    <div id="empty-state" class="hidden text-center py-16 bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800">
+      <div class="w-16 h-16 mx-auto mb-4 rounded-2xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-400">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+        </svg>
+      </div>
+      <h3 class="text-lg font-bold text-slate-800 dark:text-slate-200 mb-1">لا توجد مسائل مطابقة لبحثك</h3>
+      <p class="text-sm text-slate-500 dark:text-slate-400">حاول البحث بكلمة مفتاحية أخرى أو امسح نص البحث لعرض جميع المسائل.</p>
+    </div>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 py-5 mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400">
+      <span>Part I: Volumetric Chemical Analysis — Chapter 2 Practice Problem Set</span>
+      <span>تم التصميم للمراجعة الأكاديمية التفاعلية خطوة بخطوة</span>
+    </div>
+  </footer>
+
+  <!-- Data & Interactive Logic -->
+  <script>
+    // Structured Data for all 4 Sections, Key Formulas, and 15 Problems (24 Independent Sub-Parts)
+    const chapterData = [
+      {
+        id: 'sec1',
+        number: '01',
+        titleEn: 'Strong Acids, Strong Bases & Weak Monoprotic Systems',
+        titleAr: 'الأحماض القوية، القواعد القوية، والأنظمة أحادية البروتون الضعيفة',
+        formulaTitle: 'pH & Ion Concentration Governing Equations (at 25°C)',
+        formulas: [
+          {
+            system: 'Water Autoionization & pH',
+            equation: '$$K_w = [H^+][OH^-] = 1.0 \\times 10^{-14} \\quad|\\quad pH + pOH = 14.00 \\quad|\\quad pX = -\\log[X]$$'
+          },
+          {
+            system: 'Strong Acid / Strong Base',
+            equation: '$$[H^+] = C_{acid} \\;(\\text{when } C > 10^{-6}\\text{ M}) \\quad|\\quad [OH^-] = C_{base} \\;(\\text{when } C > 10^{-6}\\text{ M})$$'
+          },
+          {
+            system: 'Weak Monoprotic Acid (HA)',
+            equation: '$$K_a = \\frac{x^2}{C_a - x} \\approx \\frac{[H^+]^2}{C_a} \\implies [H^+] = \\sqrt{K_a \\cdot C_a} \\quad (\\text{if } C_a/K_a \\ge 100)$$'
+          },
+          {
+            system: 'Weak Monoprotic Base (B)',
+            equation: '$$K_b = \\frac{x^2}{C_b - x} \\approx \\frac{[OH^-]^2}{C_b} \\implies [OH^-] = \\sqrt{K_b \\cdot C_b} \\quad (\\text{if } C_b/K_b \\ge 100)$$'
+          }
+        ],
+        problems: [
+          {
+            id: 'p01',
+            number: 'PROBLEM 01',
+            tag: 'Strong Acid',
+            questionEn: 'Find the pH of a $0.1\\text{ M}$ $\\text{HCl}$ solution.',
+            parts: [
+              {
+                partId: 'p01-a',
+                buttonLabelAr: 'إظهار خطوات الحل التفصيلية (pH)',
+                finalAnswer: '$pH = 1.00$',
+                arNote: 'بما أن حمض الهيدروكلوريك ($\\text{HCl}$) حمض قوي يتأين تأيناً تاماً في الماء، فإن تركيز أيونات الهيدروجين يساوي تركيز الحمض الابتدائي مباشرة.',
+                stepsEn: [
+                  '<strong>Step 1 (Complete Dissociation):</strong> $\\text{HCl}$ is a strong monoprotic acid that ionizes completely in aqueous solution: $$\\text{HCl}_{(aq)} \\rightarrow \\text{H}^+_{(aq)} + \\text{Cl}^-_{(aq)}$$',
+                  '<strong>Step 2 (Hydrogen Ion Concentration):</strong> Since $C_{acid} = 0.1\\text{ M} > 10^{-6}\\text{ M}$, water autoionization is negligible: $$[\\text{H}^+] = C_{\\text{HCl}} = 0.1\\text{ M} = 1.0 \\times 10^{-1}\\text{ M}$$',
+                  '<strong>Step 3 (Calculate pH):</strong> $$pH = -\\log[\\text{H}^+] = -\\log(0.1) = 1.00$$'
+                ]
+              }
+            ]
+          },
+          {
+            id: 'p02',
+            number: 'PROBLEM 02',
+            tag: 'Strong Acid + Strong Base',
+            questionEn: 'Calculate the pH of the solution resulting from mixing $50\\text{ mL}$ of $0.1\\text{ M}$ $\\text{HCl}$ with $50\\text{ mL}$ of $0.2\\text{ M}$ $\\text{NaOH}$.',
+            parts: [
+              {
+                partId: 'p02-a',
+                buttonLabelAr: 'إظهار خطوات الحل التفصيلية (pH)',
+                finalAnswer: '$pH = 12.70$',
+                arNote: 'نحسب عدد الملي مولات لكل من الحمض والقاعدة، ثم نحدد الفائض (Excess) ونقسمه على الحجم الكلي للمزيج ($100\\text{ mL}$).',
+                stepsEn: [
+                  '<strong>Step 1 (Calculate initial millimoles):</strong> $$\\text{mmol H}^+ = V_{\\text{HCl}} \\times M_{\\text{HCl}} = 50\\text{ mL} \\times 0.1\\text{ M} = 5.0\\text{ mmol}$$ $$\\text{mmol OH}^- = V_{\\text{NaOH}} \\times M_{\\text{NaOH}} = 50\\text{ mL} \\times 0.2\\text{ M} = 10.0\\text{ mmol}$$',
+                  '<strong>Step 2 (Neutralization &amp; Excess $\\text{OH}^-$):</strong> Since $\\text{mmol OH}^- > \\text{mmol H}^+$, the resulting solution is basic: $$\\text{Excess OH}^- = 10.0\\text{ mmol} - 5.0\\text{ mmol} = 5.0\\text{ mmol}$$',
+                  '<strong>Step 3 (Calculate $[\\text{OH}^-]$ in Total Volume):</strong> $$V_{\\text{total}} = 50\\text{ mL} + 50\\text{ mL} = 100\\text{ mL}$$ $$[\\text{OH}^-] = \\frac{5.0\\text{ mmol}}{100\\text{ mL}} = 0.05\\text{ M}$$',
+                  '<strong>Step 4 (Calculate pOH and pH):</strong> $$pOH = -\\log(0.05) = 1.30$$ $$pH = 14.00 - pOH = 14.00 - 1.30 = 12.70$$'
+                ]
+              }
+            ]
+          },
+          {
+            id: 'p03',
+            number: 'PROBLEM 03',
+            tag: 'pH Mixing',
+            questionEn: 'Find the pH of a solution prepared by mixing $2.0\\text{ mL}$ of a strong acid at $pH = 3.0$ and $3.0\\text{ mL}$ of a strong base at $pH = 10.0$.',
+            parts: [
+              {
+                partId: 'p03-a',
+                buttonLabelAr: 'إظهار خطوات الحل التفصيلية (pH)',
+                finalAnswer: '$pH = 3.47$',
+                arNote: 'نحوّل قيمة الـ $pH$ لكل محلول إلى تركيز أيونات $\\text{H}^+$ و $\\text{OH}^-$ أولاً، ثم نوجد عدد الملي مولات المتبقية في الحجم الكلي ($5.0\\text{ mL}$).',
+                stepsEn: [
+                  '<strong>Step 1 (Ion concentrations before mixing):</strong><br>For the strong acid ($pH = 3.0$): $$[\\text{H}^+] = 10^{-3.0}\\text{ M}$$<br>For the strong base ($pH = 10.0$): $$pOH = 14.0 - 10.0 = 4.0 \\implies [\\text{OH}^-] = 10^{-4.0}\\text{ M}$$',
+                  '<strong>Step 2 (Millimoles of $\\text{H}^+$ and $\\text{OH}^-$):</strong> $$\\text{mmol H}^+ = 2.0\\text{ mL} \\times 10^{-3}\\text{ M} = 2.0 \\times 10^{-3}\\text{ mmol}$$ $$\\text{mmol OH}^- = 3.0\\text{ mL} \\times 10^{-4}\\text{ M} = 3.0 \\times 10^{-4}\\text{ mmol} = 0.3 \\times 10^{-3}\\text{ mmol}$$',
+                  '<strong>Step 3 (Excess $\\text{H}^+$ &amp; Final Concentration):</strong> $$\\text{Excess H}^+ = (2.0 \\times 10^{-3}) - (0.3 \\times 10^{-3}) = 1.7 \\times 10^{-3}\\text{ mmol}$$ $$V_{\\text{total}} = 2.0\\text{ mL} + 3.0\\text{ mL} = 5.0\\text{ mL}$$ $$[\\text{H}^+] = \\frac{1.7 \\times 10^{-3}\\text{ mmol}}{5.0\\text{ mL}} = 3.4 \\times 10^{-4}\\text{ M}$$',
+                  '<strong>Step 4 (Calculate Final pH):</strong> $$pH = -\\log(3.4 \\times 10^{-4}) = 3.47$$'
+                ]
+              }
+            ]
+          },
+          {
+            id: 'p04',
+            number: 'PROBLEM 04',
+            tag: 'Weak Acid',
+            questionEn: 'Calculate the $pH$ and $pOH$ for a $0.10\\text{ M}$ acetic acid solution. ($K_a = 1.75 \\times 10^{-5}$)',
+            parts: [
+              {
+                partId: 'p04-ph',
+                buttonLabelAr: 'إظهار خطوات حل المطلوب الأول (pH)',
+                finalAnswer: '$pH = 2.88$',
+                arNote: 'نتحقق أولاً من شرط التقريب ($C_a / K_a \\ge 100$). وبما أن النسبة تساوي $5714$، نستخدم القانون المبسط مباشرة.',
+                stepsEn: [
+                  '<strong>Step 1 (Check Approximation Validity):</strong> $$\\frac{C_a}{K_a} = \\frac{0.10}{1.75 \\times 10^{-5}} = 5714 \\ge 100 \\quad (\\text{Approximation is valid})$$',
+                  '<strong>Step 2 (Calculate $[\\text{H}^+]$):</strong> $$[\\text{H}^+] = \\sqrt{K_a \\cdot C_a} = \\sqrt{(1.75 \\times 10^{-5})(0.10)} = \\sqrt{1.75 \\times 10^{-6}} = 1.323 \\times 10^{-3}\\text{ M}$$',
+                  '<strong>Step 3 (Calculate pH):</strong> $$pH = -\\log(1.323 \\times 10^{-3}) = 2.88$$'
+                ]
+              },
+              {
+                partId: 'p04-poh',
+                buttonLabelAr: 'إظهار خطوات حل المطلوب الثاني (pOH)',
+                finalAnswer: '$pOH = 11.12$',
+                arNote: 'من العلاقة الأساسية لتأين الماء عند درجة حرارة $25^\\circ\\text{C}$ ($pH + pOH = 14.00$).',
+                stepsEn: [
+                  '<strong>Step 1 (Using $pH$ from Part 1):</strong> $$pH = 2.88$$',
+                  '<strong>Step 2 (Calculate pOH):</strong> $$pOH = 14.00 - pH = 14.00 - 2.88 = 11.12$$'
+                ]
+              }
+            ]
+          },
+          {
+            id: 'p05',
+            number: 'PROBLEM 05',
+            tag: 'Weak Acid (Dilute)',
+            questionEn: 'Calculate the $pH$ and $pOH$ for a $1.00 \\times 10^{-3}\\text{ M}$ acetic acid solution. ($K_a = 1.75 \\times 10^{-5}$)',
+            parts: [
+              {
+                partId: 'p05-ph',
+                buttonLabelAr: 'إظهار خطوات حل المطلوب الأول (pH)',
+                finalAnswer: '$pH = 3.91$',
+                arNote: 'لأن المحلول مخفف، فإن نسبة $C_a / K_a = 57.1 < 100$؛ لذا لا يصح التقريب ويجب حل المعادلة التربيعية بدقة.',
+                stepsEn: [
+                  '<strong>Step 1 (Check Approximation Validity):</strong> $$\\frac{C_a}{K_a} = \\frac{1.00 \\times 10^{-3}}{1.75 \\times 10^{-5}} = 57.1 < 100 \\quad (\\text{Must use quadratic equation})$$',
+                  '<strong>Step 2 (Set up Quadratic Equation):</strong> $$K_a = \\frac{x^2}{C_a - x} \\implies x^2 + K_a x - K_a C_a = 0$$ $$x^2 + (1.75 \\times 10^{-5})x - (1.75 \\times 10^{-8}) = 0$$',
+                  '<strong>Step 3 (Solve for $x = [\\text{H}^+]$):</strong> $$x = \\frac{-1.75 \\times 10^{-5} + \\sqrt{(1.75 \\times 10^{-5})^2 + 4(1)(1.75 \\times 10^{-8})}}{2}$$ $$x = \\frac{-1.75 \\times 10^{-5} + 2.651 \\times 10^{-4}}{2} = 1.238 \\times 10^{-4}\\text{ M}$$',
+                  '<strong>Step 4 (Calculate pH):</strong> $$pH = -\\log(1.238 \\times 10^{-4}) = 3.91$$'
+                ]
+              },
+              {
+                partId: 'p05-poh',
+                buttonLabelAr: 'إظهار خطوات حل المطلوب الثاني (pOH)',
+                finalAnswer: '$pOH = 10.09$',
+                arNote: 'نطرح قيمة $pH$ المحسوبة من $14.00$ لإيجاد قيمة $pOH$.',
+                stepsEn: [
+                  '<strong>Step 1 (Apply Water Autoionization Relation):</strong> $$pH + pOH = 14.00$$',
+                  '<strong>Step 2 (Calculate pOH):</strong> $$pOH = 14.00 - 3.91 = 10.09$$'
+                ]
+              }
+            ]
+          },
+          {
+            id: 'p06',
+            number: 'PROBLEM 06',
+            tag: 'Weak Base',
+            questionEn: 'Find the $pH$ and $pOH$ of a $0.20\\text{ M}$ ammonia solution. ($K_b = 1.8 \\times 10^{-5}$)',
+            parts: [
+              {
+                partId: 'p06-poh',
+                buttonLabelAr: 'إظهار خطوات حل المطلوب الأول (pOH)',
+                finalAnswer: '$pOH = 2.72$',
+                arNote: 'الأمونيا ($\\text{NH}_3$) قاعدة ضعيفة، لذا نحسب تركيز أيونات الهيدروكسيد $[\\text{OH}^-]$ أولاً ومنه نجد $pOH$.',
+                stepsEn: [
+                  '<strong>Step 1 (Check Approximation Validity):</strong> $$\\frac{C_b}{K_b} = \\frac{0.20}{1.8 \\times 10^{-5}} = 11111 \\ge 100 \\quad (\\text{Valid})$$',
+                  '<strong>Step 2 (Calculate $[\\text{OH}^-]$):</strong> $$[\\text{OH}^-] = \\sqrt{K_b \\cdot C_b} = \\sqrt{(1.8 \\times 10^{-5})(0.20)} = \\sqrt{3.6 \\times 10^{-6}} = 1.897 \\times 10^{-3}\\text{ M}$$',
+                  '<strong>Step 3 (Calculate pOH):</strong> $$pOH = -\\log(1.897 \\times 10^{-3}) = 2.72$$'
+                ]
+              },
+              {
+                partId: 'p06-ph',
+                buttonLabelAr: 'إظهار خطوات حل المطلوب الثاني (pH)',
+                finalAnswer: '$pH = 11.28$',
+                arNote: 'نحسب $pH$ بطرح $pOH$ من $14.00$ (وتكون القيمة أكبر من 7 لأن المحلول قاعدي).',
+                stepsEn: [
+                  '<strong>Step 1 (Using $pOH = 2.72$):</strong> $$pH = 14.00 - pOH$$',
+                  '<strong>Step 2 (Calculate pH):</strong> $$pH = 14.00 - 2.72 = 11.28$$'
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'sec2',
+        number: '02',
+        titleEn: 'Salt Hydrolysis & Buffer Solutions',
+        titleAr: 'تميؤ الأملاح والمحاليل المنظمة (البفر)',
+        formulaTitle: 'Hydrolysis Constants & Henderson-Hasselbalch Equations',
+        formulas: [
+          {
+            system: 'Basic Salt (Weak Acid + Strong Base)',
+            equation: '$$K_h = \\frac{K_w}{K_a} \\implies [OH^-] = \\sqrt{K_h \\cdot C_{salt}} = \\sqrt{\\frac{K_w \\cdot C_{salt}}{K_a}}$$'
+          },
+          {
+            system: 'Acidic Salt (Strong Acid + Weak Base)',
+            equation: '$$K_h = \\frac{K_w}{K_b} \\implies [H^+] = \\sqrt{K_h \\cdot C_{salt}} = \\sqrt{\\frac{K_w \\cdot C_{salt}}{K_b}}$$'
+          },
+          {
+            system: 'Salt of Weak Acid + Weak Base',
+            equation: '$$[H^+] = \\sqrt{\\frac{K_w \\cdot K_a}{K_b}} \\quad|\\quad pH = \\frac{1}{2}(pK_w + pK_a - pK_b)$$'
+          },
+          {
+            system: 'Acidic Buffer ($HA / A^-$)',
+            equation: '$$pH = pK_a + \\log\\left(\\frac{[A^-]}{[HA]}\\right) \\quad (\\text{where } pK_a = -\\log K_a)$$'
+          }
+        ],
+        problems: [
+          {
+            id: 'p07',
+            number: 'PROBLEM 07',
+            tag: 'Basic Salt Hydrolysis',
+            questionEn: 'Find the pH of a $0.10\\text{ M}$ solution of sodium acetate ($\\text{CH}_3\\text{COONa}$). ($K_a = 1.75 \\times 10^{-5}$)',
+            parts: [
+              {
+                partId: 'p07-a',
+                buttonLabelAr: 'إظهار خطوات الحل التفصيلية (pH)',
+                finalAnswer: '$pH = 8.88$',
+                arNote: 'أسيتات الصوديوم ملح مشتق من حمض ضعيف وقاعدة قوية؛ لذا يتميأ أيون الأسيتات منتجاً أيونات $\\text{OH}^-$ ويكون المحلول قاعدياً.',
+                stepsEn: [
+                  '<strong>Step 1 (Identify Salt Nature &amp; Hydrolysis):</strong> $\\text{CH}_3\\text{COONa}$ is a basic salt (weak acid + strong base): $$\\text{CH}_3\\text{COO}^- + \\text{H}_2\\text{O} \\rightleftharpoons \\text{CH}_3\\text{COOH} + \\text{OH}^-$$',
+                  '<strong>Step 2 (Calculate $[\\text{OH}^-]$):</strong> $$[\\text{OH}^-] = \\sqrt{\\frac{K_w \\cdot C_{salt}}{K_a}} = \\sqrt{\\frac{(1.0 \\times 10^{-14})(0.10)}{1.75 \\times 10^{-5}}} = \\sqrt{5.714 \\times 10^{-11}} = 7.559 \\times 10^{-6}\\text{ M}$$',
+                  '<strong>Step 3 (Calculate pOH and pH):</strong> $$pOH = -\\log(7.559 \\times 10^{-6}) = 5.12$$ $$pH = 14.00 - 5.12 = 8.88$$'
+                ]
+              }
+            ]
+          },
+          {
+            id: 'p08',
+            number: 'PROBLEM 08',
+            tag: 'Acidic Salt Hydrolysis',
+            questionEn: 'Calculate the pH of a $0.25\\text{ M}$ ammonium chloride ($\\text{NH}_4\\text{Cl}$) solution. ($K_b = 1.75 \\times 10^{-5}$)',
+            parts: [
+              {
+                partId: 'p08-a',
+                buttonLabelAr: 'إظهار خطوات الحل التفصيلية (pH)',
+                finalAnswer: '$pH = 4.92$',
+                arNote: 'كلوريد الأمونيوم ملح مشتق من حمض قوي وقاعدة ضعيفة؛ يتميأ أيون الأمونيوم منتجاً أيونات $\\text{H}^+$ ويكون المحلول حمضياً.',
+                stepsEn: [
+                  '<strong>Step 1 (Identify Salt Nature &amp; Hydrolysis):</strong> $\\text{NH}_4\\text{Cl}$ is an acidic salt (strong acid + weak base): $$\\text{NH}_4^+ + \\text{H}_2\\text{O} \\rightleftharpoons \\text{NH}_3 + \\text{H}_3\\text{O}^+$$',
+                  '<strong>Step 2 (Calculate $[\\text{H}^+]$):</strong> $$[\\text{H}^+] = \\sqrt{\\frac{K_w \\cdot C_{salt}}{K_b}} = \\sqrt{\\frac{(1.0 \\times 10^{-14})(0.25)}{1.75 \\times 10^{-5}}} = \\sqrt{1.429 \\times 10^{-10}} = 1.195 \\times 10^{-5}\\text{ M}$$',
+                  '<strong>Step 3 (Calculate pH):</strong> $$pH = -\\log(1.195 \\times 10^{-5}) = 4.92$$'
+                ]
+              }
+            ]
+          },
+          {
+            id: 'p09',
+            number: 'PROBLEM 09',
+            tag: 'Weak Acid-Weak Base Salt',
+            questionEn: 'Calculate the pH for a $0.1\\text{ M}$ $\\text{NH}_4\\text{CN}$ solution. ($K_{b,\\text{NH}_3} = 1.8 \\times 10^{-5}$, $K_{a,\\text{HCN}} = 6 \\times 10^{-10}$)',
+            parts: [
+              {
+                partId: 'p09-a',
+                buttonLabelAr: 'إظهار خطوات الحل التفصيلية (pH)',
+                finalAnswer: '$pH = 9.24$',
+                arNote: 'ملح سيانيد الأمونيوم مشتق من حمض ضعيف ($\\text{HCN}$) وقاعدة ضعيفة ($\\text{NH}_3$)، ولا يعتمد الـ $pH$ هنا على تركيز الملح.',
+                stepsEn: [
+                  '<strong>Step 1 (Salt of Weak Acid + Weak Base):</strong> Both $\\text{NH}_4^+$ and $\\text{CN}^-$ hydrolyze. The hydrogen ion concentration is independent of salt concentration: $$[\\text{H}^+] = \\sqrt{\\frac{K_w \\cdot K_a}{K_b}}$$',
+                  '<strong>Step 2 (Substitute Constants):</strong> $$[\\text{H}^+] = \\sqrt{\\frac{(1.0 \\times 10^{-14})(6 \\times 10^{-10})}{1.8 \\times 10^{-5}}} = \\sqrt{3.333 \\times 10^{-19}} = 5.774 \\times 10^{-10}\\text{ M}$$',
+                  '<strong>Step 3 (Calculate pH):</strong> $$pH = -\\log(5.774 \\times 10^{-10}) = 9.24$$'
+                ]
+              }
+            ]
+          },
+          {
+            id: 'p10',
+            number: 'PROBLEM 10',
+            tag: 'Buffer Solution',
+            questionEn: 'Calculate the pH of the buffer containing $0.50\\text{ M}$ formic acid ($\\text{HA}$, $K_a = 1.8 \\times 10^{-4}$) and $0.25\\text{ M}$ sodium formate ($\\text{NaA}$).',
+            parts: [
+              {
+                partId: 'p10-a',
+                buttonLabelAr: 'إظهار خطوات الحل التفصيلية (pH)',
+                finalAnswer: '$pH = 3.44$',
+                arNote: 'محلول منظم حمضي مكون من حمض الفورميك وملحه، نطبق معادلة هندرسون-هاسلبالخ (Henderson-Hasselbalch) مباشرة.',
+                stepsEn: [
+                  '<strong>Step 1 (Calculate $pK_a$):</strong> $$pK_a = -\\log K_a = -\\log(1.8 \\times 10^{-4}) = 3.745$$',
+                  '<strong>Step 2 (Apply Henderson-Hasselbalch Equation):</strong> $$pH = pK_a + \\log\\left(\\frac{[\\text{A}^-]}{[\\text{HA}]}\\right)$$',
+                  '<strong>Step 3 (Substitute Concentrations &amp; Compute):</strong> $$pH = 3.745 + \\log\\left(\\frac{0.25}{0.50}\\right) = 3.745 + \\log(0.50) = 3.745 - 0.301 = 3.44$$'
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'sec3',
+        number: '03',
+        titleEn: 'Polyprotic Acids & Salts',
+        titleAr: 'الأحماض متعددة البروتونات وأملاحها',
+        formulaTitle: 'Dissociation & pH Calculation Strategy',
+        formulas: [
+          {
+            system: 'Sulfuric Acid ($H_2SO_4$)',
+            equation: '$$\\text{1st step complete } (C_a); \\quad \\text{2nd step: } K_{a2} = \\frac{[H^+][SO_4^{2-}]}{[HSO_4^-]} = \\frac{x(C_a + x)}{C_a - x}$$'
+          },
+          {
+            system: 'Weak Polyprotic Acid ($H_nA$)',
+            equation: '$$\\text{When } K_{a1} \\gg K_{a2} \\text{ treat as monoprotic using } K_{a1} \\;(\\text{solve quadratic if } C_a/K_{a1} < 100)$$'
+          },
+          {
+            system: 'Fully Deprotonated Salt ($Na_3PO_4$)',
+            equation: '$$PO_4^{3-} + H_2O \\rightleftharpoons HPO_4^{2-} + OH^-; \\quad K_{b1} = \\frac{K_w}{K_{a3}} \\;(\\text{solve quadratic for } [OH^-])$$'
+          }
+        ],
+        problems: [
+          {
+            id: 'p11',
+            number: 'PROBLEM 11',
+            tag: 'Strong/Weak Diprotic Acid',
+            questionEn: 'Find the pH of a $0.10\\text{ M}$ $\\text{H}_2\\text{SO}_4$ solution. ($K_{a2} = 1.7 \\times 10^{-2}$)',
+            parts: [
+              {
+                partId: 'p11-a',
+                buttonLabelAr: 'إظهار خطوات الحل التفصيلية (pH)',
+                finalAnswer: '$pH = 0.95$',
+                arNote: 'التأين الأول لحمض الكبريتيك تام ويعطي $0.10\\text{ M}$ من $\\text{H}^+$، بينما التأين الثاني جزئي بثابت $K_{a2}$ ويساهم بكمية إضافية $x$ تُحسب بالمعادلة التربيعية.',
+                stepsEn: [
+                  '<strong>Step 1 (Two-Stage Dissociation):</strong><br>1st ionization (complete): $\\text{H}_2\\text{SO}_4 \\rightarrow \\text{H}^+ (0.10\\text{ M}) + \\text{HSO}_4^- (0.10\\text{ M})$<br>2nd ionization (partial): $\\text{HSO}_4^- \\rightleftharpoons \\text{H}^+ + \\text{SO}_4^{2-}$',
+                  '<strong>Step 2 (Set up $K_{a2}$ Expression):</strong> Let $x$ be the amount of $\\text{HSO}_4^-$ that dissociates: $$K_{a2} = \\frac{[\\text{H}^+][\\text{SO}_4^{2-}]}{[\\text{HSO}_4^-]} = \\frac{(0.10 + x)(x)}{0.10 - x} = 1.7 \\times 10^{-2}$$',
+                  '<strong>Step 3 (Solve Quadratic Equation):</strong> $$0.10x + x^2 = 0.0017 - 0.017x$$ $$x^2 + 0.117x - 0.0017 = 0$$ $$x = \\frac{-0.117 + \\sqrt{(0.117)^2 - 4(1)(-0.0017)}}{2} = \\frac{-0.117 + 0.1431}{2} = 0.01307\\text{ M}$$',
+                  '<strong>Step 4 (Total $[\\text{H}^+]$ &amp; pH):</strong> $$[\\text{H}^+]_{\\text{total}} = 0.10 + x = 0.10 + 0.01307 = 0.1131\\text{ M}$$ $$pH = -\\log(0.1131) = 0.95$$'
+                ]
+              }
+            ]
+          },
+          {
+            id: 'p12',
+            number: 'PROBLEM 12',
+            tag: 'Triprotic Weak Acid',
+            questionEn: 'Find the pH of a $0.10\\text{ M}$ $\\text{H}_3\\text{PO}_4$ solution. ($K_{a1} = 7.5 \\times 10^{-3}$, $K_{a2} = 6.2 \\times 10^{-8}$, $K_{a3} = 4.2 \\times 10^{-13}$)',
+            parts: [
+              {
+                partId: 'p12-a',
+                buttonLabelAr: 'إظهار خطوات الحل التفصيلية (pH)',
+                finalAnswer: '$pH = 1.62$',
+                arNote: 'بما أن $K_{a1} \\gg K_{a2} \\gg K_{a3}$، فإن خطوة التأين الأولى فقط هي التي تحدد قيمة الـ $pH$، ولأن $C_a / K_{a1} = 13.3 < 100$ نستخدم المعادلة التربيعية.',
+                stepsEn: [
+                  '<strong>Step 1 (Dominant Step &amp; Approximation Check):</strong> Since $K_{a1} \\gg K_{a2}$, only the 1st ionization contributes significantly to $[\\text{H}^+]$.<br>Check ratio: $$\\frac{C_a}{K_{a1}} = \\frac{0.10}{7.5 \\times 10^{-3}} = 13.3 < 100 \\quad (\\text{Must use quadratic equation})$$',
+                  '<strong>Step 2 (Set up &amp; Solve Quadratic Equation):</strong> $$K_{a1} = \\frac{x^2}{0.10 - x} = 7.5 \\times 10^{-3} \\implies x^2 + (7.5 \\times 10^{-3})x - (7.5 \\times 10^{-4}) = 0$$ $$x = \\frac{-7.5 \\times 10^{-3} + \\sqrt{(7.5 \\times 10^{-3})^2 + 4(1)(7.5 \\times 10^{-4})}}{2}$$ $$x = [\\text{H}^+] = \\frac{-0.0075 + 0.05528}{2} = 0.0239\\text{ M}$$',
+                  '<strong>Step 3 (Calculate pH):</strong> $$pH = -\\log(0.0239) = 1.62$$'
+                ]
+              }
+            ]
+          },
+          {
+            id: 'p13',
+            number: 'PROBLEM 13',
+            tag: 'Diprotic Weak Acid',
+            questionEn: 'Find the pH of a $0.10\\text{ M}$ $\\text{H}_2\\text{CO}_3$ solution. ($K_{a1} = 4.3 \\times 10^{-7}$, $K_{a2} = 4.8 \\times 10^{-11}$)',
+            parts: [
+              {
+                partId: 'p13-a',
+                buttonLabelAr: 'إظهار خطوات الحل التفصيلية (pH)',
+                finalAnswer: '$pH = 3.68$',
+                arNote: 'نعتمد على ثابت التأين الأول $K_{a1}$ فقط، وبما أن $C_a / K_{a1} \\gg 100$ نستخدم القانون الجذري المبسط مباشرة.',
+                stepsEn: [
+                  '<strong>Step 1 (Dominant Step &amp; Ratio Check):</strong> Since $K_{a1} \\gg K_{a2}$, treat as monoprotic using $K_{a1}$. $$\\frac{C_a}{K_{a1}} = \\frac{0.10}{4.3 \\times 10^{-7}} = 2.33 \\times 10^5 \\ge 100 \\quad (\\text{Approximation valid})$$',
+                  '<strong>Step 2 (Calculate $[\\text{H}^+]$):</strong> $$[\\text{H}^+] = \\sqrt{K_{a1} \\cdot C_a} = \\sqrt{(4.3 \\times 10^{-7})(0.10)} = \\sqrt{4.3 \\times 10^{-8}} = 2.074 \\times 10^{-4}\\text{ M}$$',
+                  '<strong>Step 3 (Calculate pH):</strong> $$pH = -\\log(2.074 \\times 10^{-4}) = 3.68$$'
+                ]
+              }
+            ]
+          },
+          {
+            id: 'p14',
+            number: 'PROBLEM 14',
+            tag: 'Polyprotic Basic Salt',
+            questionEn: 'Find the pH of a $0.10\\text{ M}$ $\\text{Na}_3\\text{PO}_4$ solution. ($K_{a1} = 7.5 \\times 10^{-3}$, $K_{a2} = 6.2 \\times 10^{-8}$, $K_{a3} = 4.2 \\times 10^{-13}$)',
+            parts: [
+              {
+                partId: 'p14-a',
+                buttonLabelAr: 'إظهار خطوات الحل التفصيلية (pH)',
+                finalAnswer: '$pH = 12.58$',
+                arNote: 'أيون الفوسفات $\\text{PO}_4^{3-}$ قاعدة مرافقة قوية نسبياً لحمض ضعيف جداً ($K_{a3}$)، لذا نستخدم $K_{b1} = K_w / K_{a3}$ ونحل المعادلة التربيعية لأن $C / K_{b1} < 100$.',
+                stepsEn: [
+                  '<strong>Step 1 (First Hydrolysis Step &amp; $K_{b1}$):</strong> $$\\text{PO}_4^{3-} + \\text{H}_2\\text{O} \\rightleftharpoons \\text{HPO}_4^{2-} + \\text{OH}^-$$ $$K_{b1} = \\frac{K_w}{K_{a3}} = \\frac{1.0 \\times 10^{-14}}{4.2 \\times 10^{-13}} = 0.02381$$',
+                  '<strong>Step 2 (Check Ratio &amp; Set up Quadratic Equation):</strong> $$\\frac{C}{K_{b1}} = \\frac{0.10}{0.02381} = 4.20 < 100 \\quad (\\text{Must use quadratic equation})$$ $$0.02381 = \\frac{x^2}{0.10 - x} \\implies x^2 + 0.02381x - 0.002381 = 0$$',
+                  '<strong>Step 3 (Solve for $x = [\\text{OH}^-]$):</strong> $$x = \\frac{-0.02381 + \\sqrt{(0.02381)^2 + 4(1)(0.002381)}}{2} = \\frac{-0.02381 + 0.10045}{2} = 0.03833\\text{ M}$$',
+                  '<strong>Step 4 (Calculate pOH &amp; pH):</strong> $$pOH = -\\log(0.03833) = 1.42$$ $$pH = 14.00 - 1.42 = 12.58$$'
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'sec4',
+        number: '04',
+        titleEn: 'Lecture Application Problem (Analytical Concentration & p-Functions)',
+        titleAr: 'مسألة تطبيق المحاضرة (التركيز التحليلي ودوال الـ p)',
+        formulaTitle: 'Analytical Concentration, Molarity, % w/v, ppm & p-Functions',
+        formulas: [
+          {
+            system: 'Molar Analytical Concentration ($C$)',
+            equation: '$$C = \\frac{n_{\\text{solute}}}{V_{\\text{L}}} = \\frac{\\text{mass (g)}}{FW \\times V_{\\text{L}}}$$'
+          },
+          {
+            system: 'Weight/Volume Percentage & ppm',
+            equation: '$$\\%\\text{ w/v} = \\frac{\\text{mass solute (g)}}{\\text{volume solution (mL)}} \\times 100 \\quad|\\quad \\text{ppm} = \\frac{\\text{mg solute}}{\\text{L solution}}$$'
+          },
+          {
+            system: 'p-Functions',
+            equation: '$$pX = -\\log[X] \\quad (\\text{e.g., } pK = -\\log[K^+], \\; pFe(CN)_6 = -\\log[Fe(CN)_6^{3-}])$$'
+          }
+        ],
+        problems: [
+          {
+            id: 'p15',
+            number: 'PROBLEM 15 (LECTURE PROBLEM)',
+            tag: 'Molarity • % w/v • ppm • p-Function',
+            questionEn: 'A solution was prepared by dissolving $1210\\text{ mg}$ of $\\text{K}_3\\text{Fe(CN)}_6$ ($FW = 329.2\\text{ g/mol}$) in sufficient water to give $775\\text{ mL}$. Calculate each of the following 8 parts independently:',
+            parts: [
+              {
+                partId: 'p15-a',
+                subTitleEn: 'a. the molar analytical concentration of $\\text{K}_3\\text{Fe(CN)}_6$.',
+                buttonLabelAr: 'إظهار خطوات حل المطلوب (a)',
+                finalAnswer: '$C_{\\text{K}_3\\text{Fe(CN)}_6} = 4.743 \\times 10^{-3}\\text{ M}$',
+                arNote: 'نحوّل الكتلة من مليجرام إلى جرام ($1.210\\text{ g}$) والحجم من ملي لتر إلى لتر ($0.775\\text{ L}$) ثم نقسم عدد المولات على الحجم باللتر.',
+                stepsEn: [
+                  '<strong>Step 1 (Convert Mass and Volume):</strong> $$\\text{mass} = 1210\\text{ mg} = 1.210\\text{ g}, \\qquad V = 775\\text{ mL} = 0.775\\text{ L}$$',
+                  '<strong>Step 2 (Calculate Moles of $\\text{K}_3\\text{Fe(CN)}_6$):</strong> $$n = \\frac{1.210\\text{ g}}{329.2\\text{ g/mol}} = 3.6756 \\times 10^{-3}\\text{ mol}$$',
+                  '<strong>Step 3 (Calculate Molar Analytical Concentration):</strong> $$C_{\\text{K}_3\\text{Fe(CN)}_6} = \\frac{3.6756 \\times 10^{-3}\\text{ mol}}{0.775\\text{ L}} = 4.743 \\times 10^{-3}\\text{ M}$$'
+                ]
+              },
+              {
+                partId: 'p15-b',
+                subTitleEn: 'b. the molar concentration of $\\text{K}^+$.',
+                buttonLabelAr: 'إظهار خطوات حل المطلوب (b)',
+                finalAnswer: '$[\\text{K}^+] = 1.423 \\times 10^{-2}\\text{ M}$',
+                arNote: 'كل مول واحد من $\\text{K}_3\\text{Fe(CN)}_6$ يتفكك في الماء ليعطي $3\\text{ mol}$ من أيونات البوتاسيوم $\\text{K}^+$.',
+                stepsEn: [
+                  '<strong>Step 1 (Dissociation Stoichiometry):</strong> $$\\text{K}_3\\text{Fe(CN)}_6{(s)} \\xrightarrow{\\text{H}_2\\text{O}} 3\\text{K}^+_{(aq)} + \\text{Fe(CN)}_6^{3-}{(aq)}$$',
+                  '<strong>Step 2 (Calculate Equilibrium Molarity of $\\text{K}^+$):</strong> $$[\\text{K}^+] = 3 \\times C_{\\text{K}_3\\text{Fe(CN)}_6} = 3 \\times (4.743 \\times 10^{-3}\\text{ M}) = 1.423 \\times 10^{-2}\\text{ M}$$'
+                ]
+              },
+              {
+                partId: 'p15-c',
+                subTitleEn: 'c. the molar concentration of $\\text{Fe(CN)}_6^{3-}$.',
+                buttonLabelAr: 'إظهار خطوات حل المطلوب (c)',
+                finalAnswer: '$[\\text{Fe(CN)}_6^{3-}] = 4.743 \\times 10^{-3}\\text{ M}$',
+                arNote: 'نسبة المولات $1:1$ بين الملح وأيون الفيريسيانيد $\\text{Fe(CN)}_6^{3-}$، لذا تركيزه يساوي التركيز التحليلي للملح.',
+                stepsEn: [
+                  '<strong>Step 1 (1:1 Stoichiometric Ratio):</strong> Each mole of $\\text{K}_3\\text{Fe(CN)}_6$ produces $1\\text{ mole}$ of $\\text{Fe(CN)}_6^{3-}$.',
+                  '<strong>Step 2 (Calculate $[\\text{Fe(CN)}_6^{3-}]$):</strong> $$[\\text{Fe(CN)}_6^{3-}] = 1 \\times C_{\\text{K}_3\\text{Fe(CN)}_6} = 4.743 \\times 10^{-3}\\text{ M}$$'
+                ]
+              },
+              {
+                partId: 'p15-d',
+                subTitleEn: 'd. the weight/volume percentage ($\\%\\text{ w/v}$) of $\\text{K}_3\\text{Fe(CN)}_6$.',
+                buttonLabelAr: 'إظهار خطوات حل المطلوب (d)',
+                finalAnswer: '$\\%\\text{ w/v} = 0.156\\%$',
+                arNote: 'النسبة المئوية الوزنية/الحجمية تساوي كتلة المذاب بالجرام مقسومة على حجم المحلول بالملي لتر مضروبة في 100.',
+                stepsEn: [
+                  '<strong>Step 1 (Apply $\\%\\text{ w/v}$ Formula):</strong> $$\\%\\text{ w/v} = \\frac{\\text{mass of solute (g)}}{\\text{volume of solution (mL)}} \\times 100$$',
+                  '<strong>Step 2 (Substitute Values):</strong> $$\\%\\text{ w/v} = \\frac{1.210\\text{ g}}{775\\text{ mL}} \\times 100 = 0.156\\%$$'
+                ]
+              },
+              {
+                partId: 'p15-e',
+                subTitleEn: 'e. the number of millimoles of $\\text{K}^+$ in $50.0\\text{ mL}$ of this solution.',
+                buttonLabelAr: 'إظهار خطوات حل المطلوب (e)',
+                finalAnswer: '$0.711\\text{ mmol } \\text{K}^+$',
+                arNote: 'عدد الملي مولات يساوي الحجم بالملي لتر مضروباً في التركيز المولاري ($\\text{mmol/mL}$).',
+                stepsEn: [
+                  '<strong>Step 1 (Use $[\\text{K}^+]$ from part b):</strong> $$[\\text{K}^+] = 1.423 \\times 10^{-2}\\text{ M} = 1.423 \\times 10^{-2}\\text{ mmol/mL}$$',
+                  '<strong>Step 2 (Calculate Millimoles in $50.0\\text{ mL}$):</strong> $$\\text{mmol K}^+ = V_{\\text{mL}} \\times [\\text{K}^+] = 50.0\\text{ mL} \\times (1.423 \\times 10^{-2}\\text{ mmol/mL}) = 0.711\\text{ mmol}$$'
+                ]
+              },
+              {
+                partId: 'p15-f',
+                subTitleEn: 'f. $\\text{ppm } \\text{Fe(CN)}_6^{3-}$.',
+                buttonLabelAr: 'إظهار خطوات حل المطلوب (f)',
+                finalAnswer: '$1005\\text{ ppm}$ (or $1.00 \\times 10^3\\text{ ppm}$)',
+                arNote: 'نحسب أولاً الوزن الجزيئي وكتلة أيون $\\text{Fe(CN)}_6^{3-}$ بالمليجرام، ثم نقسمها على حجم المحلول باللتر ($\\text{ppm} = \\text{mg/L}$).',
+                stepsEn: [
+                  '<strong>Step 1 (Formula Weight of $\\text{Fe(CN)}_6^{3-}$):</strong> $$FW_{\\text{Fe(CN)}_6^{3-}} = FW_{\\text{K}_3\\text{Fe(CN)}_6} - 3(AW_{\\text{K}}) = 329.2 - 3(39.098) = 211.9\\text{ g/mol}$$',
+                  '<strong>Step 2 (Mass of $\\text{Fe(CN)}_6^{3-}$ in mg):</strong> $$\\text{mg Fe(CN)}_6^{3-} = \\left(\\frac{1210\\text{ mg}}{329.2\\text{ g/mol}}\\right) \\times 211.9\\text{ g/mol} = 778.8\\text{ mg}$$',
+                  '<strong>Step 3 (Calculate ppm in $0.775\\text{ L}$):</strong> $$\\text{ppm Fe(CN)}_6^{3-} = \\frac{\\text{mg solute}}{\\text{L solution}} = \\frac{778.8\\text{ mg}}{0.775\\text{ L}} = 1005\\text{ ppm} \\;(\\approx 1.00 \\times 10^3\\text{ ppm})$$'
+                ]
+              },
+              {
+                partId: 'p15-g',
+                subTitleEn: 'g. $pK$ for the solution.',
+                buttonLabelAr: 'إظهار خطوات حل المطلوب (g)',
+                finalAnswer: '$pK = 1.85$ (or $1.847$)',
+                arNote: 'دالة $pK$ تساوي سالب اللوغاريتم العشري لتركيز أيون البوتاسيوم $[\\text{K}^+]$.',
+                stepsEn: [
+                  '<strong>Step 1 (Apply p-Function Definition):</strong> $$pK = -\\log[\\text{K}^+]$$',
+                  '<strong>Step 2 (Substitute $[\\text{K}^+] = 1.423 \\times 10^{-2}\\text{ M}$):</strong> $$pK = -\\log(1.423 \\times 10^{-2}) = 1.847 \\approx 1.85$$'
+                ]
+              },
+              {
+                partId: 'p15-h',
+                subTitleEn: 'h. $pFe(CN)_6$ for the solution.',
+                buttonLabelAr: 'إظهار خطوات حل المطلوب (h)',
+                finalAnswer: '$pFe(CN)_6 = 2.32$ (or $2.324$)',
+                arNote: 'دالة $pFe(CN)_6$ تساوي سالب اللوغاريتم العشري لتركيز أيون الفيريسيانيد $[\\text{Fe(CN)}_6^{3-}]$.',
+                stepsEn: [
+                  '<strong>Step 1 (Apply p-Function Definition):</strong> $$pFe(CN)_6 = -\\log[\\text{Fe(CN)}_6^{3-}]$$',
+                  '<strong>Step 2 (Substitute $[\\text{Fe(CN)}_6^{3-}] = 4.743 \\times 10^{-3}\\text{ M}$):</strong> $$pFe(CN)_6 = -\\log(4.743 \\times 10^{-3}) = 2.324 \\approx 2.32$$'
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ];
+
+    // Track state of revealed parts & active filter
+    const revealedSet = new Set();
+    let activeSection = 'all';
+
+    // Initialize Application
+    function renderContent() {
+      const container = document.getElementById('content-container');
+      container.innerHTML = '';
+
+      chapterData.forEach(section => {
+        const sectionEl = document.createElement('section');
+        sectionEl.id = section.id;
+        sectionEl.className = 'section-block space-y-6';
+        sectionEl.dataset.sectionId = section.id;
+
+        // Section Header + Governing Equations Card
+        const formulasRows = section.formulas.map(f => `
+          <tr class="border-b border-slate-200/80 dark:border-slate-800 last:border-none hover:bg-slate-50/80 dark:hover:bg-slate-800/40 transition">
+            <td class="py-3 px-4 font-semibold text-indigo-900 dark:text-indigo-300 text-xs sm:text-sm whitespace-nowrap align-middle border-r border-slate-200/80 dark:border-slate-800">
+              ${f.system}
+            </td>
+            <td class="py-2.5 px-4 text-slate-800 dark:text-slate-200 text-xs sm:text-sm align-middle">
+              ${f.equation}
+            </td>
+          </tr>
+        `).join('');
+
+        sectionEl.innerHTML = `
+          <!-- Section Title Header -->
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b-2 border-indigo-600/20 dark:border-indigo-400/20 pb-3">
+            <div class="flex items-center gap-3">
+              <span class="px-3 py-1 rounded-xl bg-indigo-600 text-white font-bold text-sm ltr-text shadow-sm">
+                ${section.number}
+              </span>
+              <div>
+                <h2 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white ltr-text">
+                  ${section.titleEn}
+                </h2>
+                <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 font-medium">
+                  ${section.titleAr}
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Governing Equations Table Card -->
+          <div class="bg-white dark:bg-slate-900 rounded-2xl border border-indigo-100 dark:border-slate-800 shadow-sm overflow-hidden">
+            <div class="bg-indigo-50/80 dark:bg-slate-800/80 px-4 py-2.5 border-b border-indigo-100 dark:border-slate-800 flex items-center justify-between">
+              <span class="text-xs font-bold text-indigo-800 dark:text-indigo-300 flex items-center gap-1.5">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
+                </svg>
+                ملخص القوانين الحاكمة للقسم
+              </span>
+              <span class="text-xs font-semibold text-slate-600 dark:text-slate-400 ltr-text">${section.formulaTitle}</span>
+            </div>
+            <div class="overflow-x-auto ltr-text">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="bg-slate-100/70 dark:bg-slate-800/40 text-xs uppercase text-slate-500 dark:text-slate-400 border-b border-slate-200 dark:border-slate-800">
+                    <th class="py-2.5 px-4 font-bold border-r border-slate-200 dark:border-slate-800">Equilibrium / Chemical System</th>
+                    <th class="py-2.5 px-4 font-bold">Governing Equations</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${formulasRows}
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Problems Grid -->
+          <div class="grid grid-cols-1 gap-5 problems-list">
+            ${section.problems.map(prob => renderProblemCard(prob)).join('')}
+          </div>
+        `;
+
+        container.appendChild(sectionEl);
+      });
+
+      // Render LaTeX math with KaTeX
+      renderMath();
+      updateProgressUI();
+    }
+
+    function renderProblemCard(prob) {
+      const isMultiSubQuestion = prob.parts.some(p => p.subTitleEn);
+
+      const partsHtml = prob.parts.map(part => {
+        const isRevealed = revealedSet.has(part.partId);
+        return `
+          <div class="rounded-xl border ${isMultiSubQuestion ? 'border-slate-200/90 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-800/30 p-4' : 'border-transparent'} transition">
+            ${part.subTitleEn ? `
+              <div class="ltr-text text-sm sm:text-base font-semibold text-slate-800 dark:text-slate-100 mb-3">
+                ${part.subTitleEn}
+              </div>
+            ` : ''}
+
+            <!-- Independent Toggle Button -->
+            <div class="flex items-center justify-between flex-wrap gap-2">
+              <button
+                type="button"
+                id="btn-${part.partId}"
+                onclick="toggleSolution('${part.partId}')"
+                class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition shadow-sm active:scale-95 ${
+                  isRevealed
+                    ? 'bg-slate-200 text-slate-800 hover:bg-slate-300 dark:bg-slate-700 dark:text-slate-100 dark:hover:bg-slate-600'
+                    : 'bg-gradient-to-l from-teal-600 to-indigo-600 hover:from-teal-700 hover:to-indigo-700 text-white'
+                }"
+              >
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 transition-transform ${isRevealed ? 'rotate-180' : ''}" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                </svg>
+                <span>${isRevealed ? 'إخفاء خطوات الحل' : part.buttonLabelAr}</span>
+              </button>
+            </div>
+
+            <!-- Completely Hidden Solution Box (display: none when hidden) -->
+            <div
+              id="sol-${part.partId}"
+              style="display: ${isRevealed ? 'block' : 'none'};"
+              class="solution-panel mt-4 rounded-2xl bg-white dark:bg-slate-900 border-2 border-teal-500/30 dark:border-teal-500/30 p-4 sm:p-5 shadow-inner"
+            >
+              <!-- Final Answer Highlight Box -->
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 bg-teal-50 dark:bg-teal-950/50 border border-teal-200 dark:border-teal-800/70 rounded-xl px-4 py-3 mb-4">
+                <span class="text-xs font-extrabold text-teal-800 dark:text-teal-300 uppercase tracking-wide">
+                  النتيجة النهائية (Final Answer):
+                </span>
+                <span class="ltr-text text-base sm:text-lg font-extrabold text-teal-900 dark:text-teal-200">
+                  ${part.finalAnswer}
+                </span>
+              </div>
+
+              <!-- Brief Arabic Explanation -->
+              ${part.arNote ? `
+                <div class="mb-3.5 text-xs sm:text-sm text-slate-600 dark:text-slate-300 bg-slate-50 dark:bg-slate-800/60 rounded-xl px-3.5 py-2.5 border-r-4 border-indigo-500">
+                  <span class="font-bold text-indigo-700 dark:text-indigo-400">فكرة الحل: </span>${part.arNote}
+                </div>
+              ` : ''}
+
+              <!-- Step-by-Step Solution (English LTR) -->
+              <div class="ltr-text space-y-2.5 text-xs sm:text-sm text-slate-700 dark:text-slate-200 leading-relaxed">
+                <div class="text-xs font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500 mb-1">
+                  Step-by-Step Solution:
+                </div>
+                ${part.stepsEn.map(step => `
+                  <div class="p-3 rounded-xl bg-slate-50/90 dark:bg-slate-800/50 border border-slate-100 dark:border-slate-800">
+                    ${step}
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      return `
+        <article
+          class="problem-card bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-sm hover:shadow-md transition p-5 sm:p-6"
+          data-search="${(prob.number + ' ' + prob.tag + ' ' + prob.questionEn).toLowerCase()}"
+        >
+          <!-- Card Header: Problem Number & Tag -->
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <span class="ltr-text inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-indigo-50 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 font-extrabold text-xs sm:text-sm border border-indigo-100 dark:border-indigo-900">
+              ${prob.number}
+            </span>
+            <span class="ltr-text px-3 py-1 rounded-full bg-teal-50 dark:bg-teal-950/70 text-teal-700 dark:text-teal-300 font-semibold text-xs border border-teal-200/70 dark:border-teal-800/50">
+              ${prob.tag}
+            </span>
+          </div>
+
+          <!-- Problem Statement (English LTR) -->
+          <div class="ltr-text text-sm sm:text-base font-medium text-slate-900 dark:text-slate-100 leading-relaxed mb-4 pb-4 border-b border-slate-100 dark:border-slate-800">
+            ${prob.questionEn}
+          </div>
+
+          <!-- Independent Sub-parts / Solution Buttons -->
+          <div class="space-y-3">
+            ${partsHtml}
+          </div>
+        </article>
+      `;
+    }
+
+    // Toggle an individual sub-question solution completely independently
+    function toggleSolution(partId) {
+      const solEl = document.getElementById(`sol-${partId}`);
+      const btnEl = document.getElementById(`btn-${partId}`);
+      if (!solEl || !btnEl) return;
+
+      // Find part metadata for button label
+      let originalLabel = 'إظهار خطوات الحل التفصيلية';
+      chapterData.forEach(sec => {
+        sec.problems.forEach(p => {
+          p.parts.forEach(pt => {
+            if (pt.partId === partId) originalLabel = pt.buttonLabelAr;
+          });
+        });
+      });
+
+      const isCurrentlyHidden = solEl.style.display === 'none';
+
+      if (isCurrentlyHidden) {
+        solEl.style.display = 'block';
+        revealedSet.add(partId);
+        btnEl.className = 'inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition shadow-sm active:scale-95 bg-slate-200 text-slate-800 hover:bg-slate-300 dark:bg-slate-700 dark:text-slate-100 dark:hover:bg-slate-600';
+        btnEl.innerHTML = `
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 rotate-180 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+          </svg>
+          <span>إخفاء خطوات الحل</span>
+        `;
+        renderMathInElementSafe(solEl);
+      } else {
+        solEl.style.display = 'none';
+        revealedSet.delete(partId);
+        btnEl.className = 'inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition shadow-sm active:scale-95 bg-gradient-to-l from-teal-600 to-indigo-600 hover:from-teal-700 hover:to-indigo-700 text-white';
+        btnEl.innerHTML = `
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+          </svg>
+          <span>${originalLabel}</span>
+        `;
+      }
+
+      updateProgressUI();
+    }
+
+    // Show or Hide ALL solutions globally
+    function toggleAllSolutions(show) {
+      chapterData.forEach(sec => {
+        sec.problems.forEach(prob => {
+          prob.parts.forEach(part => {
+            const solEl = document.getElementById(`sol-${part.partId}`);
+            const btnEl = document.getElementById(`btn-${part.partId}`);
+            if (!solEl || !btnEl) return;
+
+            if (show) {
+              solEl.style.display = 'block';
+              revealedSet.add(part.partId);
+              btnEl.className = 'inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition shadow-sm active:scale-95 bg-slate-200 text-slate-800 hover:bg-slate-300 dark:bg-slate-700 dark:text-slate-100 dark:hover:bg-slate-600';
+              btnEl.innerHTML = `
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 rotate-180 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                </svg>
+                <span>إخفاء خطوات الحل</span>
+              `;
+            } else {
+              solEl.style.display = 'none';
+              revealedSet.delete(part.partId);
+              btnEl.className = 'inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition shadow-sm active:scale-95 bg-gradient-to-l from-teal-600 to-indigo-600 hover:from-teal-700 hover:to-indigo-700 text-white';
+              btnEl.innerHTML = `
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                </svg>
+                <span>${part.buttonLabelAr}</span>
+              `;
+            }
+          });
+        });
+      });
+
+      if (show) renderMath();
+      updateProgressUI();
+    }
+
+    // Filter by Section Tab
+    function selectSection(sectionId) {
+      activeSection = sectionId;
+
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        if (btn.dataset.tab === sectionId) {
+          btn.className = 'tab-btn active shrink-0 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition bg-indigo-600 text-white shadow-sm';
+        } else {
+          btn.className = 'tab-btn shrink-0 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800';
+        }
+      });
+
+      filterProblems();
+    }
+
+    // Search & Section Filtering
+    function filterProblems() {
+      const query = document.getElementById('search-input').value.trim().toLowerCase();
+      let visibleProblemsCount = 0;
+
+      document.querySelectorAll('.section-block').forEach(secEl => {
+        const matchesTab = activeSection === 'all' || secEl.dataset.sectionId === activeSection;
+        if (!matchesTab) {
+          secEl.style.display = 'none';
+          return;
+        }
+
+        let sectionVisibleCards = 0;
+        secEl.querySelectorAll('.problem-card').forEach(card => {
+          const text = card.dataset.search || '';
+          if (!query || text.includes(query)) {
+            card.style.display = 'block';
+            sectionVisibleCards++;
+            visibleProblemsCount++;
+          } else {
+            card.style.display = 'none';
+          }
+        });
+
+        secEl.style.display = sectionVisibleCards > 0 ? 'block' : 'none';
+      });
+
+      document.getElementById('empty-state').style.display = visibleProblemsCount === 0 ? 'block' : 'none';
+    }
+
+    // Update Progress Counter & Bar
+    function updateProgressUI() {
+      const totalParts = chapterData.reduce((acc, sec) => acc + sec.problems.reduce((pAcc, p) => pAcc + p.parts.length, 0), 0);
+      const revealedCount = revealedSet.size;
+      document.getElementById('total-count').textContent = totalParts;
+      document.getElementById('revealed-count').textContent = revealedCount;
+      const pct = totalParts > 0 ? Math.round((revealedCount / totalParts) * 100) : 0;
+      document.getElementById('progress-bar').style.width = `${pct}%`;
+    }
+
+    // Dark Mode Toggle
+    function toggleDarkMode() {
+      const htmlEl = document.documentElement;
+      htmlEl.classList.toggle('dark');
+      const isDark = htmlEl.classList.contains('dark');
+      localStorage.setItem('ch2-theme', isDark ? 'dark' : 'light');
+      updateThemeIcons(isDark);
+    }
+
+    function updateThemeIcons(isDark) {
+      const sunSvg = `<path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />`;
+      const moonSvg = `<path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />`;
+      const iconMobile = document.getElementById('theme-icon-mobile');
+      const iconDesktop = document.getElementById('theme-icon-desktop');
+      if (iconMobile) iconMobile.innerHTML = isDark ? sunSvg : moonSvg;
+      if (iconDesktop) iconDesktop.innerHTML = isDark ? sunSvg : moonSvg;
+    }
+
+    // Safe KaTeX Rendering
+    function renderMathInElementSafe(el) {
+      if (typeof renderMathInElement === 'function') {
+        renderMathInElement(el, {
+          delimiters: [
+            { left: '$$', right: '$$', display: true },
+            { left: '$', right: '$', display: false }
+          ],
+          throwOnError: false
+        });
+      }
+    }
+
+    function renderMath() {
+      renderMathInElementSafe(document.body);
+    }
+
+    // Boot on DOM Ready
+    window.addEventListener('DOMContentLoaded', () => {
+      // Restore saved theme or system preference
+      const savedTheme = localStorage.getItem('ch2-theme');
+      if (savedTheme === 'dark' || (!savedTheme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+        document.documentElement.classList.add('dark');
+        updateThemeIcons(true);
+      }
+
+      renderContent();
+    });
+
+    // Ensure KaTeX runs after deferred scripts finish loading
+    window.addEventListener('load', () => {
+      renderMath();
+    });
+  </script>
+</body>
+</html>
